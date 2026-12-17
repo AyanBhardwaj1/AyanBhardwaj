@@ -61,6 +61,8 @@ CI runs `lint`, `typecheck`, `format:check`, `test:unit` and `build` on every pu
 
 A weekly workflow (`.github/workflows/refresh-data.yml`) re-fetches the public GitHub snapshot in `src/data/` and opens a PR when it changed. It needs one repo setting: **Settings > Actions > General > Workflow permissions > Allow GitHub Actions to create and approve pull requests**. Run it any time from the Actions tab, or locally with `npm run data:refresh`.
 
+An uptime workflow (`.github/workflows/uptime.yml`) loads the live site's key pages every six hours (`scripts/uptime/check.mjs`). When the site is down it opens one **"Site is down (uptime check)"** issue with the failing routes and Vercel's reason (for example `DEPLOYMENT_DISABLED`), keeps it current, and closes it when the site is back. Run it by hand from the Actions tab, or locally with `node scripts/uptime/run.mjs`.
+
 ## Project structure
 
 ```text

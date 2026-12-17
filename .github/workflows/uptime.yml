@@ -1,0 +1,75 @@
+name: Uptime
+
+# Every six hours: load the live site's key pages (scripts/uptime/check.mjs).
+# When the site is down, open one "Site is down" issue (GitHub emails the
+# repository owner) and keep its report current; when it is back, comment and
+# close it. Free: GitHub's own runner and token, no secrets or paid services.
+# The site went dark for weeks in Nov-Dec 2026 (Vercel DEPLOYMENT_DISABLED)
+# without anyone noticing; this is the alarm for next time.
+
+on:
+  schedule:
+    - cron: "41 */6 * * *" # 00:41, 06:41, 12:41, 18:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+env:
+  TITLE: "Site is down (uptime check)"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js (from .nvmrc)
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check the live site
+        id: check
+        continue-on-error: true
+        env:
+          UPTIME_REPORT: ${{ runner.temp }}/uptime.md
+        run: node scripts/uptime/run.mjs
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          REPORT: ${{ runner.temp }}/uptime.md
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          [ -s "$REPORT" ] || echo "The uptime check itself failed to run; see the workflow log." > "$REPORT"
+          open=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+            --jq ".[] | select(.pull_request == null and .title == env.TITLE) | .number" | head -n1)
+          if [ "$OUTCOME" = "success" ]; then
+            if [ -n "$open" ]; then
+              gh api "repos/$REPO/issues/$open/comments" -F body=@"$REPORT" >/dev/null
+              gh api -X PATCH "repos/$REPO/issues/$open" -f state=closed -f state_reason=completed >/dev/null
+              echo "Site is back up; closed #$open."
+            fi
+            exit 0
+          fi
+          if [ -n "$open" ]; then
+            # Still down: refresh the report quietly (no new notification).
+            gh api -X PATCH "repos/$REPO/issues/$open" -F body=@"$REPORT" >/dev/null
+            echo "Still down; updated #$open."
+          else
+            n=$(gh api "repos/$REPO/issues" -f title="$TITLE" -F body=@"$REPORT" --jq .number)
+            echo "Site is down; opened #$n."
+          fi
+          # Fail the run too, so the Actions tab shows it red.
+          exit 1
