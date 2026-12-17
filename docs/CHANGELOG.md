@@ -1,5 +1,12 @@
 # Changelog
 
+## December 2026
+
+- **Uptime alarm**: a scheduled workflow checks the live site every six hours
+  and opens a "Site is down" issue (emailed by GitHub) with Vercel's reason
+  when it fails, then closes it on recovery. Prompted by the site being
+  switched off by Vercel (`402 DEPLOYMENT_DISABLED`) for weeks unnoticed.
+
 ## After launch (Nov 6, 2026)
 
 - **Reduce motion, fully**: the site's own reduce-motion setting now stops
