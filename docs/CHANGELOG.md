@@ -2,6 +2,15 @@
 
 ## December 2026
 
+- **CV in sync with the résumé PDF**: experience and awards now match the
+  Nov 10 résumé (Koyal AI retitled AI Engineering and Business Development
+  Intern with its GPU load-balancer bullet; MIT Lincoln Laboratory added as
+  Engineering Researcher, Jun-Aug 2025; Moss bullets; NVIDIA x YTU bootcamp
+  and Spurs² Top 3). A unit test reads `public/Ayan_Bhardwaj_Resume.pdf`
+  (pdfjs-dist) and fails when a role, company or date on the site and in the
+  PDF disagree, or the PDF lists a job the site lacks. The printed CV still
+  fits one page for every tailored version (top three bullets per job, seven
+  projects, no duplicate OncoSense row).
 - **Uptime alarm**: a scheduled workflow checks the live site every six hours
   and opens a "Site is down" issue (emailed by GitHub) with Vercel's reason
   when it fails, then closes it on recovery. Prompted by the site being
