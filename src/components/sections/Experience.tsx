@@ -51,7 +51,7 @@ export function Experience() {
         <span key={r.id} className="chip">
           501(c) nonprofit
         </span>
-      ) : r.id === "unt-nlp" ? (
+      ) : r.id === "unt-nlp" || r.id === "mit-ll" ? (
         <span key={r.id} className="chip">
           Research
         </span>

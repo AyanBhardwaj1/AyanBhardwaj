@@ -295,9 +295,10 @@ export const experience: Experience[] = [
     summary:
       "Built and shipped open-source apps on Moss's WebAssembly semantic search SDK.",
     bullets: [
-      "Shipped 10 open-source apps in TypeScript and Rust (mossJARVIS, Mycelium, Sentry, Thread, StudyOverlay and five more) with sub-10ms on-device retrieval. 77 GitHub stars combined.",
-      "Drove 100+ stars to the core usemoss/moss repo with technical posts on SDK performance that reached 5,000+ views.",
-      "Designed the OpenRouter LLM integration layer reused across all 10 builds and adopted by 5 other interns.",
+      "Owned 10 open-source apps end to end, from concept to launch, in TypeScript and Rust on Moss's WebAssembly semantic search SDK (mossJARVIS, Mycelium, Sentry, Thread, StudyOverlay and five more), delivering sub-10ms on-device retrieval.",
+      "Tested semantic search accuracy across all 10 builds; the data was used to improve the core SDK's retrieval consistency by 20%.",
+      "Designed the OpenRouter LLM workflow layer reused across all 10 builds and adopted by 5 fellow engineering interns.",
+      "Drove developer adoption with technical content reaching 5,000+ views, bringing 100+ GitHub stars to the core SDK repo.",
       "Contributed 3 pull requests to the Moss SDK.",
     ],
     tags: [
@@ -329,19 +330,51 @@ export const experience: Experience[] = [
     companyNote: "YC F25",
     companyBlurb:
       "Agentic AI filmmaking platform that turns a script or audio into a personalized video.",
-    role: "AI Engineering and CRM Intern",
+    role: "AI Engineering and Business Development Intern",
     location: "Remote",
     start: "May 2025",
     end: "Sept 2025",
     summary:
       "One of the first interns. Computer vision for the video pipeline, plus early growth with the founders.",
     bullets: [
-      "Built OpenCV scene classification across 300+ video scenes, cutting manual review time by 70%.",
-      "Integrated an emotion classifier mapping 48 emotions to 6 core categories (95% lip-sync accuracy) and worked on a production face-swap pipeline with retries and multi-tier fallbacks across 1,000+ images (90% accuracy gain).",
-      "Grew the waitlist to 500+ through outreach to industry professionals alongside the founders.",
+      "Built OpenCV scene classification across 300+ video scenes, cutting manual review time by 70%, and integrated an emotion classifier mapping 48 emotions to 6 core categories (95% lip-sync accuracy).",
+      "Built a production face-swap pipeline with retries and multi-tier fallbacks across 1,000+ images (90% accuracy gain).",
+      "Engineered a multi-provider lip-sync pipeline and a GPU load balancer for 12,000+ monthly video requests (65% fewer bottlenecks).",
+      "Worked directly with the founders on client management and industry outreach, growing the product waitlist to 500+ users.",
     ],
-    tags: ["Python", "OpenCV", "Computer Vision", "ML Pipelines", "Growth"],
+    tags: [
+      "Python",
+      "OpenCV",
+      "Computer Vision",
+      "ML Pipelines",
+      "GPU Load Balancing",
+      "Growth",
+    ],
     relatedProjectIds: ["emotion-classifier"],
+  },
+  {
+    id: "mit-ll",
+    company: "MIT Lincoln Laboratory",
+    role: "Engineering Researcher",
+    location: "Cambridge, MA",
+    start: "Jun 2025",
+    end: "Aug 2025",
+    summary:
+      "Built OncoSense, a wearable near-infrared skin monitor, from optical sensing research to shipped hardware and software.",
+    bullets: [
+      "Owned OncoSense end to end, from optical sensing research to a shipped wearable near-infrared skin monitor integrating custom hardware (SAMD21 MCU, 10-channel spectral sensor, 850/660 nm LEDs over I²C) with full-stack software.",
+      "Root-caused cross-session calibration drift and rewrote the C++ firmware with ambient-light rejection, auto-gain saturation detection, per-user two-point calibration, and real-time signal quality flags.",
+      "Shipped 3 sensing modes (hydration, surface change, 10-channel reflectance spectra) to a live Vercel web app, with GitHub Actions CI running unit tests and a firmware-in-the-loop hardware simulator.",
+    ],
+    tags: [
+      "C++",
+      "Embedded",
+      "SAMD21",
+      "Optical Sensing",
+      "TypeScript",
+      "GitHub Actions",
+    ],
+    relatedProjectIds: ["oncosense"],
   },
   {
     id: "unt-nlp",
@@ -876,6 +909,24 @@ export const awards: Award[] = [
     org: "Y Combinator",
     role: "Technical builder cohort",
     description: "Selected from 30,000+ applicants. $25,000 in API credits.",
+  },
+  {
+    id: "nvidia-ytu-bootcamp",
+    kind: "program",
+    title: "NVIDIA × YTU Startup House AI Engineer Bootcamp 2026",
+    org: "NVIDIA × YTU Startup House",
+    description:
+      "Selected from 10,000+ global applicants into an 880-person cohort across 27 countries.",
+    highlights: [
+      "NVIDIA-taught training in LLM internals, production RAG, MCP tool calling, agent loops, LLM evals, and NIM deployment.",
+    ],
+  },
+  {
+    id: "spurs-hackathon",
+    kind: "award",
+    title: "Spurs² Hackathon @ UT Austin",
+    org: "UT Austin",
+    description: "Top 3 placement.",
   },
   {
     id: "fed-challenge",
