@@ -2,6 +2,11 @@
 
 ## December 2026
 
+- **Dead-link alarm**: a weekly workflow checks all 36 outbound links (GitHub
+  repos, live demos, company and profile links) and opens a "Dead links on the
+  site" issue naming each broken link and where it is in `src/content`.
+  Prompted by the Vercel account switch-off, which also took the live demos
+  down.
 - **Uptime alarm**: a scheduled workflow checks the live site every six hours
   and opens a "Site is down" issue (emailed by GitHub) with Vercel's reason
   when it fails, then closes it on recovery. Prompted by the site being
