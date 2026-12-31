@@ -202,11 +202,11 @@
     border: 0;
     box-shadow: none;
     background: #fff;
-    font-size: 8.6pt;
+    font-size: 8.5pt;
     line-height: 1.2;
   }
   .cv-h2 {
-    margin-top: 6pt;
+    margin-top: 5pt;
   }
   .cv-item {
     margin-top: 3pt;
@@ -237,13 +237,17 @@
   .cv-covered {
     display: none;
   }
-  /* Tailoring puts the matching projects first; on paper keep the top 7. */
-  section[aria-labelledby="cv-proj"] > .cv-item:nth-of-type(n + 8) {
+  /* On paper, the top five awards (the list is in order of weight). */
+  section[aria-labelledby="cv-awards"] li:nth-child(n + 6) {
+    display: none;
+  }
+  /* Tailoring puts the matching projects first; on paper keep the top 5. */
+  section[aria-labelledby="cv-proj"] > .cv-item:nth-of-type(n + 6) {
     display: none;
   }
   .cv-foot {
     font-size: 7pt;
-    margin-top: 2pt;
+    margin-top: 1pt;
   }
   .cv-desc,
   .cv-stack {

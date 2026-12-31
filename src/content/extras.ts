@@ -141,6 +141,7 @@ export const projectRepo: Record<string, string> = {
   nightshift: "NightShift",
   mnemos: "Mnemos",
   offerpilot: "offerpilot",
+  huddle: "Huddle",
   clef: "Clef",
   "emotion-classifier": "EmotionClassifier",
   "low-resource-research": "LowResourceResearch",
@@ -171,6 +172,7 @@ export const projectMnemonic: Record<string, string> = {
   nightshift: "NGHT",
   mnemos: "MNEM",
   offerpilot: "OFFR",
+  huddle: "HUDL",
   clef: "CLEF",
   "emotion-classifier": "EMOT",
   "low-resource-research": "LRES",
@@ -222,6 +224,7 @@ export const constellation: Record<
   tourlegend: { clusters: ["sports"], significance: 2 },
   mnemos: { clusters: ["agents"], significance: 3 },
   offerpilot: { clusters: ["agents"], significance: 2 },
+  huddle: { clusters: ["sports", "quant"], significance: 3 },
   clef: { clusters: ["research"], significance: 2 },
   "emotion-classifier": { clusters: ["research"], significance: 2 },
   "low-resource-research": { clusters: ["research"], significance: 2 },
@@ -281,7 +284,7 @@ export const careerEvents: CareerEvent[] = [
     ticker: "MITLL",
     title: "Engineering Researcher, MIT Lincoln Laboratory",
     detail:
-      "Built OncoSense, a wearable near-infrared skin monitor, from sensor firmware to a live web app.",
+      "Co-built OncoSense, a near-infrared skin-monitoring armband, from sensor firmware to a live web app.",
     impact: 15,
   },
   {

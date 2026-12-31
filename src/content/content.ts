@@ -288,17 +288,17 @@ export const experience: Experience[] = [
     companyBlurb:
       "Real-time semantic search runtime for AI apps. Rust compiled to WebAssembly, sub-10ms lookups in the browser, on device, or in the cloud.",
     role: "Software Engineering Intern",
-    location: "Remote / San Francisco, CA",
+    location: "San Francisco, CA",
     start: "May 2026",
     end: "Aug 2026",
     url: "https://moss.dev",
     summary:
       "Built and shipped open-source apps on Moss's WebAssembly semantic search SDK.",
     bullets: [
-      "Owned 10 open-source apps end to end, from concept to launch, in TypeScript and Rust on Moss's WebAssembly semantic search SDK (mossJARVIS, Mycelium, Sentry, Thread, StudyOverlay and five more), delivering sub-10ms on-device retrieval.",
-      "Tested semantic search accuracy across all 10 builds; the data was used to improve the core SDK's retrieval consistency by 20%.",
-      "Designed the OpenRouter LLM workflow layer reused across all 10 builds and adopted by 5 fellow engineering interns.",
-      "Drove developer adoption with technical content reaching 5,000+ views, bringing 100+ GitHub stars to the core SDK repo.",
+      "Shipped 10 open-source developer tools in TypeScript and Rust on Moss's WebAssembly semantic search SDK with sub-10ms on-device retrieval, including Thread, a memory layer for Claude Code agents, and Sentry, which flags agents editing the same files.",
+      "Drove a 20% gain in core SDK retrieval consistency by benchmarking semantic search accuracy across all 10 apps, isolating the failure cases, and reporting them to the founders to prioritize fixes in the core search engine.",
+      "Removed duplicated integration work across the intern team by building a shared OpenRouter large language model (LLM) layer with automatic provider fallback, reused in all 10 apps and adopted by the 5 other engineering interns.",
+      "Grew Moss's core SDK repository by 100+ GitHub stars by writing technical developer content (X posts, READMEs, and docs) explaining how each app was built, reaching 5,000+ views across launch posts.",
       "Contributed 3 pull requests to the Moss SDK.",
     ],
     tags: [
@@ -330,17 +330,17 @@ export const experience: Experience[] = [
     companyNote: "YC F25",
     companyBlurb:
       "Agentic AI filmmaking platform that turns a script or audio into a personalized video.",
-    role: "AI Engineering and Business Development Intern",
+    role: "AI Engineering Intern",
     location: "Remote",
     start: "May 2025",
-    end: "Sept 2025",
+    end: "Sep 2025",
     summary:
       "One of the first interns. Computer vision for the video pipeline, plus early growth with the founders.",
     bullets: [
-      "Built OpenCV scene classification across 300+ video scenes, cutting manual review time by 70%, and integrated an emotion classifier mapping 48 emotions to 6 core categories (95% lip-sync accuracy).",
-      "Built a production face-swap pipeline with retries and multi-tier fallbacks across 1,000+ images (90% accuracy gain).",
-      "Engineered a multi-provider lip-sync pipeline and a GPU load balancer for 12,000+ monthly video requests (65% fewer bottlenecks).",
-      "Worked directly with the founders on client management and industry outreach, growing the product waitlist to 500+ users.",
+      "Scaled AI video generation to 12,000+ monthly requests with 65% fewer processing bottlenecks by building a load balancer that routes concurrent rendering jobs across a GPU cluster and retries failed jobs.",
+      "Raised lip-sync accuracy to 95% by building a multi-provider lip-sync pipeline with the factory pattern, using frame-accurate cut and stitch so generated clips line up exactly with the source video.",
+      "Cut manual video review time by 70% by building an OpenCV scene classification system across 300+ video scenes and integrating an emotion classifier that maps 48 emotions to 6 core categories.",
+      "Improved face-swap output accuracy by 90% across 1,000+ images by hardening the production pipeline with retries and multi-tier fallbacks, so a single failed model call no longer broke a user's job.",
     ],
     tags: [
       "Python",
@@ -360,11 +360,12 @@ export const experience: Experience[] = [
     start: "Jun 2025",
     end: "Aug 2025",
     summary:
-      "Built OncoSense, a wearable near-infrared skin monitor, from optical sensing research to shipped hardware and software.",
+      "Co-built OncoSense, a near-infrared skin-monitoring armband: C++ firmware, a hardware simulator in CI, and a live web app.",
     bullets: [
-      "Owned OncoSense end to end, from optical sensing research to a shipped wearable near-infrared skin monitor integrating custom hardware (SAMD21 MCU, 10-channel spectral sensor, 850/660 nm LEDs over I²C) with full-stack software.",
-      "Root-caused cross-session calibration drift and rewrote the C++ firmware with ambient-light rejection, auto-gain saturation detection, per-user two-point calibration, and real-time signal quality flags.",
-      "Shipped 3 sensing modes (hydration, surface change, 10-channel reflectance spectra) to a live Vercel web app, with GitHub Actions CI running unit tests and a firmware-in-the-loop hardware simulator.",
+      "Co-built OncoSense, a near-infrared skin-monitoring armband, writing C++ firmware on a SAMD21 microcontroller that drives 850 and 660 nm LEDs and reads a 10-channel spectral sensor over I2C.",
+      "Debugged cross-session calibration drift down to ambient light and sensor saturation at the hardware level, then rewrote the firmware with ambient-light rejection, auto-gain, and two-point per-user calibration.",
+      "Built a firmware-in-the-loop simulator that emulates the sensor hardware, so every firmware change ran unit tests in GitHub Actions continuous integration (CI) without the physical device connected.",
+      "Shipped 3 sensing modes (hydration, surface change, spectral reflectance) to a live web app, letting users track how their readings change over time from any device.",
     ],
     tags: [
       "C++",
@@ -846,6 +847,17 @@ export const projects: Project[] = [
     stars: 0,
   },
   {
+    id: "huddle",
+    name: "Huddle",
+    tier: "more",
+    category: "Sports",
+    tagline: "A live prediction market for watch parties.",
+    description:
+      "Friends trade YES/NO shares on live sports, priced by a logarithmic market scoring rule (LMSR) so the odds move with every trade. A Rust (Anchor) contract on Solana settles each party when the game ends, and an ESP32 touchscreen kiosk lets anyone in the room join by NFC or QR. Co-built as one of two core engineers; 124 automated tests.",
+    stack: ["TypeScript", "Next.js", "Redis", "Rust", "Solana", "ESP32 (C++)"],
+    links: { code: gh("Huddle") },
+  },
+  {
     id: "clef",
     name: "Clef",
     tier: "more",
@@ -905,7 +917,7 @@ export const awards: Award[] = [
   {
     id: "yc-startup-school",
     kind: "program",
-    title: "Y Combinator Startup School 2026",
+    title: "Y Combinator Startup School",
     org: "Y Combinator",
     role: "Technical builder cohort",
     description: "Selected from 30,000+ applicants. $25,000 in API credits.",
@@ -913,8 +925,8 @@ export const awards: Award[] = [
   {
     id: "nvidia-ytu-bootcamp",
     kind: "program",
-    title: "NVIDIA × YTU Startup House AI Engineer Bootcamp 2026",
-    org: "NVIDIA × YTU Startup House",
+    title: "NVIDIA × YTU AI Engineer Bootcamp",
+    org: "NVIDIA × YTU",
     description:
       "Selected from 10,000+ global applicants into an 880-person cohort across 27 countries.",
     highlights: [
@@ -924,7 +936,7 @@ export const awards: Award[] = [
   {
     id: "spurs-hackathon",
     kind: "award",
-    title: "Spurs² Hackathon @ UT Austin",
+    title: "Spurs² Hackathon at UT Austin",
     org: "UT Austin",
     description: "Top 3 placement.",
   },
@@ -935,9 +947,26 @@ export const awards: Award[] = [
     org: "Federal Reserve Bank of New York",
     description: "Winner, Economics Publication.",
   },
+  {
+    id: "sig-discovery-day",
+    kind: "program",
+    title: "Susquehanna International Group (SIG) Discovery Day",
+    org: "Susquehanna International Group",
+    role: "Attendee",
+    description: "Discovery Day attendee.",
+  },
+  {
+    id: "yc-naive-hackathon",
+    kind: "program",
+    title: "YC Naive Hackathon",
+    org: "Y Combinator",
+    role: "Invitee",
+    description: "Invited to the YC Naive Hackathon.",
+  },
 ];
 
 export const organizations: Organization[] = [
+  { name: "University Securities Investment Team", short: "USIT" },
   { name: "Texas Accelerate" },
   { name: "Directed Reading Program", short: "DiRP" },
   { name: "CS and Business Association", short: "CSBA" },

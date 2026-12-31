@@ -14,6 +14,8 @@ const SITE_ONLY_EXPERIENCE = new Set(["unt-nlp"]);
 const norm = (s: string) =>
   s
     .replace(/[\u2013\u2014]/g, "-") // en/em dashes
+    .replace(/\u00d7/g, "x") // "NVIDIA × YTU" is typeset "x" in the PDF
+    .replace(/\u00b2/g, "2") // "Spurs²"
     .replace(/\s+/g, " ")
     .trim();
 
@@ -37,9 +39,14 @@ async function resumeText(): Promise<string> {
 }
 
 const text = await resumeText();
+// PDF text extraction spaces glyphs unpredictably ("Spurs 2" for "Spurs²"),
+// so fact checks compare with all whitespace removed.
+const squash = (s: string) => norm(s).replace(/\s+/g, "");
+const flat = squash(text);
+const onResume = (value: string) => flat.includes(squash(value));
 
 test("the résumé PDF is readable", () => {
-  assert.match(text, /EXPERIENCE/);
+  assert.match(text, /\bExperience\b/i);
   assert.ok(text.length > 1500, `only ${text.length} characters extracted`);
 });
 
@@ -52,7 +59,7 @@ for (const e of experience) {
       ["dates", `${e.start} - ${e.end}`],
     ] as const)
       assert.ok(
-        text.includes(norm(value)),
+        onResume(value),
         `${what} "${value}" is not on the résumé PDF; update src/content/content.ts (or the PDF)`,
       );
   });
@@ -60,7 +67,8 @@ for (const e of experience) {
 
 test("every job on the résumé is on the site", () => {
   // Résumé experience headings look like "<Role> <Mon YYYY> - <Mon YYYY|Present>".
-  const section = text.split("EXPERIENCE")[1]?.split("PROJECTS")[0] ?? "";
+  const section =
+    text.split(/\bEXPERIENCE\b/i)[1]?.split(/\bPROJECTS\b/i)[0] ?? "";
   const dateRanges = [
     ...section.matchAll(
       /\b([A-Z][a-z]{2,4} \d{4}) - ([A-Z][a-z]{2,4} \d{4}|Present)\b/g,
@@ -77,8 +85,5 @@ test("every job on the résumé is on the site", () => {
 
 test("every award on the site is on the résumé", () => {
   for (const a of awards)
-    assert.ok(
-      text.includes(norm(a.title)),
-      `award "${a.title}" is not on the résumé PDF`,
-    );
+    assert.ok(onResume(a.title), `award "${a.title}" is not on the résumé PDF`);
 });
