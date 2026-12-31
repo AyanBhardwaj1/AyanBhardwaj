@@ -275,6 +275,16 @@ export const careerEvents: CareerEvent[] = [
     impact: 16,
   },
   {
+    id: "mit-ll",
+    date: "2025-06",
+    kind: "join",
+    ticker: "MITLL",
+    title: "Engineering Researcher, MIT Lincoln Laboratory",
+    detail:
+      "Built OncoSense, a wearable near-infrared skin monitor, from sensor firmware to a live web app.",
+    impact: 15,
+  },
+  {
     id: "moss",
     date: "2026-05",
     kind: "join",

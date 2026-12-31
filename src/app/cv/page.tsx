@@ -48,6 +48,13 @@ export default function CvPage() {
   // The CV as text, in parts; Copy as text assembles it for ?for= in the
   // browser (each part ships once).
   const parts = cvParts();
+  // A job whose only related project is that project: the job row already
+  // tells its story, so the printed page skips the duplicate project row.
+  const covered = new Set(
+    experience
+      .filter((e) => e.relatedProjectIds?.length === 1)
+      .flatMap((e) => e.relatedProjectIds ?? []),
+  );
   const items: CvProject[] = [
     ...selected,
     ...projects.filter((p) => extraFor.has(p.id) && !selected.includes(p)),
@@ -61,6 +68,7 @@ export default function CvPage() {
     page: hasProjectPage(p.id) ? `/projects/${p.id}` : null,
     roles: roleTags(p),
     extraFor: selected.includes(p) ? null : (extraFor.get(p.id) ?? null),
+    covered: covered.has(p.id),
   }));
   const contact = [
     { label: links.email.display ?? "", href: links.email.href },
@@ -183,8 +191,11 @@ export default function CvPage() {
             <ul className="cv-bullets">
               {awards.map((a) => (
                 <li key={a.id}>
-                  <span className="cv-strong">{a.title}</span>,{" "}
-                  {a.title === a.org ? (a.role ?? a.org) : a.org}
+                  <span className="cv-strong">{a.title}</span>
+                  {/* Skip the org when the title already names it. */}
+                  {((t) => (t ? `, ${t}` : ""))(
+                    a.title.includes(a.org) ? a.role : a.org,
+                  )}
                 </li>
               ))}
             </ul>
@@ -206,7 +217,7 @@ export default function CvPage() {
         </section>
 
         <footer className="cv-foot">
-          Generated from the content of {host(SITE_URL)}. Always current.
+          Generated from {host(SITE_URL)}. Always current.
           <Suspense fallback={null}>
             <CvTailoredNote host={host(SITE_URL)} />
           </Suspense>

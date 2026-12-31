@@ -95,7 +95,7 @@ export function CvTailoredNote({ host }: { host: string }) {
   return (
     <>
       {" "}
-      Tailored for {label} roles: {host}/cv?for={role}
+      Tailored for {label}: {host}/cv?for={role}
     </>
   );
 }
@@ -111,6 +111,9 @@ export type CvProject = {
   roles: RoleId[];
   /** Not in the default list; shown only when tailored for one of these. */
   extraFor: RoleId[] | null;
+  /** The whole story of one job already listed under Experience (OncoSense
+      at MIT Lincoln Laboratory): left off the printed page. */
+  covered?: boolean;
 };
 
 export function CvProjectList({
@@ -189,7 +192,7 @@ export function CvProjectList({
       {list.map((p) => (
         <div
           key={p.id}
-          className="cv-item"
+          className={p.covered ? "cv-item cv-covered" : "cv-item"}
           ref={(el) => {
             if (el) nodes.current.set(p.id, el);
             else nodes.current.delete(p.id);
