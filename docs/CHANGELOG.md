@@ -2,6 +2,13 @@
 
 ## December 2026
 
+- **New résumé (Dec 31)**: the Nuro résumé replaces the PDF, and the site
+  follows it: Moss, Koyal AI and MIT Lincoln Laboratory bullets in its
+  wording (OncoSense is "co-built"), Koyal AI titled AI Engineering Intern
+  (May 2025 - Sep 2025), awards renamed to match plus SIG Discovery Day and
+  the YC Naive Hackathon, USIT under organizations, and Huddle (a live
+  prediction market for watch parties) under more work. The printed CV still
+  fits one page (top five awards and projects on paper).
 - **CV in sync with the résumé PDF**: experience and awards now match the
   Nov 10 résumé (Koyal AI retitled AI Engineering and Business Development
   Intern with its GPU load-balancer bullet; MIT Lincoln Laboratory added as
