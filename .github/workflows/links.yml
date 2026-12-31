@@ -1,0 +1,72 @@
+name: Links
+
+# Weekly: check every outbound link on the site (GitHub repos, live demos,
+# company sites, profiles) from src/content/content.ts. When any is dead,
+# open one "Dead links on the site" issue (GitHub emails the owner) and keep
+# its report current; when they all work again, comment and close it. Free:
+# GitHub's own runner and token, no secrets or paid services.
+
+on:
+  schedule:
+    - cron: "17 15 * * 1" # Mondays, 15:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+env:
+  TITLE: "Dead links on the site (link check)"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js (from .nvmrc)
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check every outbound link
+        id: check
+        continue-on-error: true
+        env:
+          LINKS_REPORT: ${{ runner.temp }}/links.md
+        run: node scripts/links/run.mts
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          REPORT: ${{ runner.temp }}/links.md
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          [ -s "$REPORT" ] || echo "The link check itself failed to run; see the workflow log." > "$REPORT"
+          open=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+            --jq ".[] | select(.pull_request == null and .title == env.TITLE) | .number" | head -n1)
+          if [ "$OUTCOME" = "success" ]; then
+            if [ -n "$open" ]; then
+              gh api "repos/$REPO/issues/$open/comments" -F body=@"$REPORT" >/dev/null
+              gh api -X PATCH "repos/$REPO/issues/$open" -f state=closed -f state_reason=completed >/dev/null
+              echo "All links work again; closed #$open."
+            fi
+            exit 0
+          fi
+          if [ -n "$open" ]; then
+            gh api -X PATCH "repos/$REPO/issues/$open" -F body=@"$REPORT" >/dev/null
+            echo "Still dead links; updated #$open."
+          else
+            n=$(gh api "repos/$REPO/issues" -f title="$TITLE" -F body=@"$REPORT" --jq .number)
+            echo "Dead links; opened #$n."
+          fi
+          exit 1

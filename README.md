@@ -63,6 +63,8 @@ A weekly workflow (`.github/workflows/refresh-data.yml`) re-fetches the public G
 
 An uptime workflow (`.github/workflows/uptime.yml`) loads the live site's key pages every six hours (`scripts/uptime/check.mjs`). When the site is down it opens one **"Site is down (uptime check)"** issue with the failing routes and Vercel's reason (for example `DEPLOYMENT_DISABLED`), keeps it current, and closes it when the site is back. Run it by hand from the Actions tab, or locally with `node scripts/uptime/run.mjs`.
 
+A link-check workflow (`.github/workflows/links.yml`) checks every outbound link in `src/content/content.ts` (GitHub repos, live demos, company sites, profiles) every Monday. When any is dead (404, 5xx, or Vercel's 402 `DEPLOYMENT_DISABLED`) it opens one **"Dead links on the site (link check)"** issue listing each link and where it lives in the content, and closes it once they all work. Sites that refuse robots (LinkedIn, X) are reported as unverified, never as dead. Run it locally with `node scripts/links/run.mts`.
+
 ## Project structure
 
 ```text
